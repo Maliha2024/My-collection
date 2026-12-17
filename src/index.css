@@ -1,0 +1,143 @@
+/* My own CSS: soft pastel colours, plain and simple */
+:root {
+  --bg: #fcf8f9;
+  --ink: #3d3545;
+  --muted: #7d7387;
+  --line: #ece4ea;
+  --plum: #6b5b95;
+  --food: #ffe3d3;
+  --cafe: #e6defa;
+  --fun: #d4f0e2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+h1, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  overflow-wrap: anywhere;
+}
+h1 { margin: 0 0 12px; font-size: 1.9rem; }
+h3 { margin: 8px 0 4px; font-size: 1.15rem; }
+
+.page { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+.muted { color: var(--muted); margin: 4px 0; }
+.big { font-family: Georgia, serif; font-size: 1.5rem; margin: 16px 0; }
+
+/* Navbar */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+.brand { font-family: Georgia, serif; font-weight: bold; }
+.links { display: flex; gap: 6px; }
+.links a {
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+}
+/* React Router adds class="active" to the current page */
+.links a.active { background: var(--plum); color: white; }
+
+/* Buttons and links that look like buttons */
+.btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--plum);
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 2px;
+}
+
+/* Search box */
+input[type="search"] {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+.card p { margin: 4px 0; }
+
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: var(--line);
+}
+.card[data-category="Food"] .tag { background: var(--food); }
+.card[data-category="Ambience"] .tag { background: var(--cafe); }
+.card[data-category="Fun"] .tag { background: var(--fun); }
+
+.card-img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.detail-img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-bottom: 16px;
+  border-radius: 14px;
+}
+
+.empty {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--food);
+}
+
+/* Detail page */
+.detail { width: 100%; max-width: 420px; margin-bottom: 8px; border-collapse: collapse; }
+.detail td { padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.detail td:first-child { color: var(--muted); width: 40%; }
+.detail td { vertical-align: top; }
+
+.footer { padding: 24px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; }
